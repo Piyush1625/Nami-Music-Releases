@@ -1,4 +1,4 @@
-Nami Music — Proprietary Software License (All Rights Reserved)
+Nami Music — Proprietary Software License & EULA (All Rights Reserved)
 Copyright (c) 2026 Piyush Kumar (Piyush1625). All rights reserved.
 
 1. OWNERSHIP & INTELLECTUAL PROPERTY
@@ -10,9 +10,9 @@ of Piyush Kumar ("Author"). All rights not expressly granted herein are reserved
 2. PERMITTED PERSONAL USE (OFFICIAL BINARY ONLY)
 The Author grants you a limited, non-exclusive, non-transferable, revocable,
 personal license to download, install, and run official, unmodified compiled APK
-releases of Nami Music distributed directly by the Author (e.g., via official
-GitHub Releases at https://github.com/Piyush1625/Nami-Music-Releases) strictly
-for personal, non-commercial use on Android devices you own or control.
+releases of Nami Music distributed directly by the Author (via official GitHub
+Releases at https://github.com/Piyush1625/Nami-Music-Releases) strictly for
+personal, non-commercial use on Android devices you own or control.
 
 3. RESTRICTIONS
 Without prior written permission from the Author, you may NOT:
@@ -25,13 +25,24 @@ Without prior written permission from the Author, you may NOT:
   (d) Sell, sublicense, rent, lease, or use the Software for any commercial purpose;
   (e) Remove, alter, or obscure any copyright, trademark, or attribution notices.
 
-4. THIRD-PARTY OPEN-SOURCE COMPONENTS
+4. DATA & PRIVACY GUARANTEE
+Nami Music is built as a local-first, privacy-respecting application:
+  (a) Zero Advertisements & Zero Trackers: The Software contains no ad SDKs,
+      behavioral analytics, crash telemetry, or background tracking services.
+  (b) Local-Only Storage: Your music library index (SQLite), play history,
+      listening statistics, EQ/AutoEQ profiles, and exported debug bundles stay
+      strictly on your device.
+  (c) User-Initiated Network Requests Only: Any network access (such as checking
+      for official APK updates, optional ListenBrainz scrobbling, or manual cover
+      art/lyrics lookups) happens strictly at your request.
+
+5. THIRD-PARTY OPEN-SOURCE COMPONENTS
 The Software incorporates third-party open-source libraries governed by their
 respective licenses (detailed in THIRD_PARTY_NOTICES.md). Nothing in this license
 restricts rights granted to you by those separate third-party licenses with
 respect to those standalone components.
 
-5. DISCLAIMER OF WARRANTY & LIMITATION OF LIABILITY
+6. DISCLAIMER OF WARRANTY & LIMITATION OF LIABILITY
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE

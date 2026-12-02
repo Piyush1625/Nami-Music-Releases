@@ -6,6 +6,7 @@
 
 [![Download Latest APK](https://img.shields.io/github/v/release/Piyush1625/Nami-Music-Releases?label=Download%20Latest%20APK&style=for-the-badge&color=E53935)](https://github.com/Piyush1625/Nami-Music-Releases/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Android%207.0%2B%20(ARM64)-121218?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Piyush1625/Nami-Music-Releases/releases/latest)
+[![Privacy](https://img.shields.io/badge/Privacy-Zero%20Tracking-00C853?style=for-the-badge)](#data--privacy)
 [![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-000000?style=for-the-badge)](LICENSE)
 
 *Official release & issue tracker repository for **Nami Music**. Source code is private and all rights are reserved.*
@@ -13,6 +14,19 @@
 </div>
 
 ---
+
+<!--
+## Screenshots
+Drop home.png, now_playing.png, audio_path.png, widgets.png into screenshots/ and re-run nami_public_repo_polish.py:
+<table align="center" width="100%">
+  <tr>
+    <td align="center"><img src="screenshots/home.png" width="100%" alt="Home & Smart Radio" /><br/><sub><b>Home & Smart Radio</b></sub></td>
+    <td align="center"><img src="screenshots/now_playing.png" width="100%" alt="Now Playing & Lyrics" /><br/><sub><b>Now Playing & Lyrics</b></sub></td>
+    <td align="center"><img src="screenshots/audio_path.png" width="100%" alt="Audio Path & 64-Bit DSP" /><br/><sub><b>Audio Path & 64-Bit DSP</b></sub></td>
+    <td align="center"><img src="screenshots/widgets.png" width="100%" alt="AMOLED Home Widgets" /><br/><sub><b>AMOLED Home Widgets</b></sub></td>
+  </tr>
+</table>
+-->
 
 ## Download
 
@@ -35,9 +49,34 @@
 
 ---
 
-## Feedback & Bug Reports
+## Data & Privacy
 
-Found a bug or have a feature suggestion? Open an issue in the [**Issues**](https://github.com/Piyush1625/Nami-Music-Releases/issues) tab with your Android version, device model, and steps to reproduce.
+Nami Music is built as a **100% local-first, privacy-respecting** player:
+
+* **Zero ads, zero analytics, zero background tracking.**
+* All library indexes (SQLite), play history, listening statistics, AutoEQ profiles, and exported debug logs stay **strictly on your device**.
+* Network access happens **only when you explicitly trigger it** (checking for official GitHub APK updates, optional ListenBrainz scrobbling, or manual cover/lyrics lookup).
+
+---
+
+## Permissions & Compatibility FAQ
+
+| Permission | Why Nami Needs It |
+|---|---|
+| **Music & Audio** (`READ_MEDIA_AUDIO`) | Scans and plays your local FLAC, ALAC, WAV, MP3, M4A, and Opus library. |
+| **Notifications** (`POST_NOTIFICATIONS`) | Displays the Android 13–16 media playback card with artwork, Heart, Stop, and transport controls. |
+| **USB Host / DAC Access** | Detects external UAC1/UAC2 USB DACs for bit-perfect rate matching, hardware volume, and instant unplug pause. |
+| **All Files Access** *(Optional, Android 11+)* | Enables direct tag & embedded cover writing, sidecar `.lrc`/`.cue` reading, and custom folder scanning. |
+
+* **Supported Devices:** Android 7.0+ (ARM64 / `arm64-v8a`). Android 14+ unlocks native `AudioMixerAttributes` bit-perfect USB DAC output.
+* **Updating Safely:** New releases are signed with the same persistent release key—simply install the newer APK over your existing installation to keep all playlists, stats, and settings intact.
+
+---
+
+## Feedback, Bug Reports & Feature Requests
+
+* **Found a bug?** Open a [**Bug Report**](https://github.com/Piyush1625/Nami-Music-Releases/issues/new?template=bug_report.md).
+* **Have an idea?** Submit a [**Feature Request**](https://github.com/Piyush1625/Nami-Music-Releases/issues/new?template=feature_request.md) or join [**Discussions**](https://github.com/Piyush1625/Nami-Music-Releases/discussions).
 
 ---
 

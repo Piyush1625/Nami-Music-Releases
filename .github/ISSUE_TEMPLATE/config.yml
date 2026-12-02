@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discussions & General Feedback
+    url: https://github.com/Piyush1625/Nami-Music-Releases/discussions
+    about: Ask questions, share EQ/AutoEQ setups, or discuss ideas with the community.
+  - name: Download Latest Official APK
+    url: https://github.com/Piyush1625/Nami-Music-Releases/releases/latest
+    about: Always verify you are running the latest signed ARM64 release before reporting a bug.
