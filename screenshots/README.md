@@ -10,4 +10,4 @@ Drop up to 4 clean screenshots into this folder using these filenames:
 *(Optional)* Drop your square app icon at `../assets/nami_icon.png`.
 
 Then re-run `python3 ~/nami/nami_public_repo_polish.py` from `~/nami` — `README.md`
-will automatically display the icon and a 4-column screenshot showcase grid!
+will automatically display the icon and a 4-column screenshot preview grid!
