@@ -10,7 +10,7 @@
 [![Privacy](https://img.shields.io/badge/Privacy-Zero%20Tracking-00C853?style=for-the-badge)](#data-privacy)
 [![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-000000?style=for-the-badge)](#license)
 
-Don't forget to ⭐ **star the repo** if you love high-res audio!
+Don't forget to ⭐ **star the repo** if you enjoy Nami Music!
 
 </div>
 
@@ -19,7 +19,7 @@ Don't forget to ⭐ **star the repo** if you love high-res audio!
 <a id="intro"></a>
 ## 👋 Intro
 
-**Nami Music** is a fast, pitch-black AMOLED audiophile player built for Android — powered by native **Jetpack Media3 + FFmpeg**, a **64-bit studio DSP**, **Android 14+ Bit-Perfect USB DAC** output, and locked **120Hz** animations.
+**Nami Music** is a pitch-black 120Hz AMOLED audiophile player created by **Piyush Kumar (`Piyush1625`)** — combining a native **Jetpack Media3 + FFmpeg** audio engine, **64-bit studio DSP**, **Android 14+ Bit-Perfect USB DAC** output, and a fast offline library with zero bloat or tracking.
 
 [![⬇️ Download](https://img.shields.io/badge/⬇️%20Download-Latest%20APK-E53935?style=flat-square)](https://github.com/Piyush1625/Nami-Music-Releases/releases/latest)
 [![📋 Changelog](https://img.shields.io/badge/📋%20Changelog-v4.6.1-1E1E2E?style=flat-square)](CHANGELOG.md)
@@ -53,19 +53,19 @@ Don't forget to ⭐ **star the repo** if you love high-res audio!
 <a id="features"></a>
 ## 🎉 Features
 
-Everything you expect from a flagship music player, plus the audiophile extras below *(tap any section to expand/collapse)*:
+Everything you expect from a modern flagship music player, plus the audiophile extras below *(tap any category to expand/collapse)*:
 
 <a id="library-indexing"></a>
 <details open>
 <summary><strong>🗂️ Library & Indexing</strong></summary>
 
-* ⚡ **SQLite v4 + FTS5 Instant Search:** Sub-millisecond full-text BM25 search + fuzzy initials matching (e.g. `gd` → *God Damn*).
-* 🏷️ **Tag & Batch Album Editor:** Permanently write tags, lyrics & covers into `.flac`/`.mp3` files — per song or whole album at once.
-* 💿 **Multi-Disc & `.cue` Sheets:** Reads `DISCNUMBER` / `TPOS` & sidecar `.cue` files, grouping multi-disc albums into **Disc 1 / Disc 2**.
-* 🎨 **100% User-Controlled Artwork:** Keeps genuine embedded FLAC covers untouched — swap track or artist photos manually anytime.
-* 🤝 **Smart Artist Hub:** Multi-artist splitting (`feat.`, `&`, `,`), auto-merging duplicates (*A. R. Rahman* / *A.R. Rahman*), and `List` → `6x` grid views.
-* 🧹 **Clean Folder Scanner:** Custom scan/exclude folders, reactive folder watchers, short-clip filter & automatic junk `.ogg` filtering.
-* 🔍 **Quick Filters & Queueing:** 1-tap pills (*FLAC, Lossless, 24B, >48kHz, Favorites, Untagged, No Cover, Duplicates*) + full-artist/album shuffle queues.
+* ⚡ **SQLite v4 + FTS5 Instant Search:** Indexes your whole library in WAL-mode SQLite for instant BM25 full-text search across titles, artists, albums, and genres, paired with smart initials matching (e.g. typing `pk` finds *Piyush Kumar*).
+* 🏷️ **Single-Track & Batch Album Tag Editor:** Edit and permanently write titles, artists, albums, genres, years, synced lyrics, and embedded artwork directly into local `.flac` and `.mp3` files—either one song at a time or across an entire album in one tap.
+* 💿 **Multi-Disc & `.cue` Sheet Support:** Automatically reads `DISCNUMBER` / `TPOS` tags and sidecar `.cue` sheets from lossless CD rips, sorting multi-disc albums cleanly under **Disc 1 / Disc 2** headers.
+* 🎨 **100% User-Controlled Artwork:** Preserves your genuine embedded FLAC/MP3/M4A covers and folder images (`cover.jpg`) in persistent storage with zero silent online overwrites—swap any song cover or artist portrait manually whenever you choose.
+* 🤝 **Smart Artist Hub:** Splits multi-artist tags cleanly (`feat.`, `ft.`, `&`, `,`), automatically merges spaced-dot/case duplicates (e.g. *P. Kumar* and *P.Kumar*), supports custom artist aliases, and switches between `List` and `2x`–`6x` grid views.
+* 🧹 **Clean Folder Scanner & Junk Filter:** Choose exact scan/exclude folders with live background folder watching, short-clip filtering, and automatic blocking of non-music system/app/game `.ogg` files.
+* 🔍 **Instant Filters & Full-Collection Queueing:** Filter tracks in 1 tap (*FLAC, Lossless, 24B, >48kHz, Favorites, Untagged, No Cover, Duplicates*), scrub with a magnetic A–Z bar, and queue every song when hitting **Play All** or **Shuffle** on any artist, album, or playlist.
 
 </details>
 
@@ -73,11 +73,11 @@ Everything you expect from a flagship music player, plus the audiophile extras b
 <details open>
 <summary><strong>✨ Look & Feel</strong></summary>
 
-* 🖤 **Pitch-Black 120Hz AMOLED:** Locked high-refresh motion, dynamic cover-art auto-coloring & custom 2D HSV hue picker.
-* 🌊 **Zero-Flicker Expandable Player:** 1:1 finger-tracked Mini-Player ↔ Now Playing spring morphing + real waveform scrubber with timestamp tooltip.
-* 🌌 **120Hz GLSL Aurora & Mini-Spectrum:** Audio-reactive GPU Aurora shader backdrop & 5-band live DSP energy spectrum bar.
-* 🌙 **Time-of-Day Vibe Headers:** Real-clock Home phrases (*"Lights low. Volume up"*, *"Clock out. Tune in"*, *"No sleep? No skips"*) + customizable shelves.
-* 👆 **Tactile Gestures:** Swipe rows to queue *Play Next* or preview info, swipe cover art to skip, pull-to-refresh & floating zero-overlap sheets.
+* 🖤 **Pitch-Black 120Hz AMOLED Design:** Locks to your display's highest refresh rate with true `#000000` AMOLED blacks, dynamic cover-art auto-coloring, and a custom 2D HSV hue picker for any accent color.
+* 🌊 **Zero-Flicker Expandable Player:** Finger-tracked 1:1 spring morphing between the Mini-Player and Now Playing screen, plus a real audio-envelope waveform scrubber with a live timestamp preview tooltip.
+* 🌌 **120Hz GLSL Aurora & Mini-Spectrum:** Optional GPU fragment shader backdrop and 5-band live Mini-Spectrum visualizer that react smoothly in real time to bass, mid, and treble DSP energy.
+* 🌙 **Time-of-Day Audiophile Vibes:** Real-clock rotating Home headers (*"Lights low. Volume up"*, *"Clock out. Tune in"*, *"No sleep? No skips"*, *"Late night sessions"*) with customizable Home shelves and an optional personal profile badge.
+* 👆 **Tactile Gestures & Zero-Overlap Sheets:** Swipe any track row to queue *Play Next* or inspect track details, swipe cover art to skip tracks, pull to refresh, and enjoy floating rounded sheets that never hide behind the Mini-Player or navigation bar.
 
 </details>
 
@@ -85,13 +85,14 @@ Everything you expect from a flagship music player, plus the audiophile extras b
 <details open>
 <summary><strong>🔊 Sound & 64-Bit DSP</strong></summary>
 
-* 🚀 **Unified Jetpack Media3 + FFmpeg Engine:** Native lossless playback (`FLAC, ALAC, WAV, AIFF, Opus, OGG, MP3, M4A`) with **0 ms gapless** preloading.
-* 🎚️ **64-Bit Double-Precision DSP:** Zero-copy bit-transparent bypass when off; 10-band ISO EQ + **20-band Parametric AutoEQ** (`.txt` import).
-* 🎧 **Per-Device Audio Profiles:** Automatically switches EQ, preamp & crossfade when switching between USB DAC, IEMs, Bluetooth & Speaker.
-* 🌀 **BS2B Crossfeed & `.wav` FIR Convolver:** 64-bit headphone crossfeed + partitioned FFT impulse-response convolver (up to 8,192 taps) with Wet/Dry mix.
-* 🔀 **True Dual-Deck Crossfade:** Equal-power `cos`/`sin` overlapping fades (0–8 s) between tracks.
-* 📊 **Native LUFS / ReplayGain:** Single-track & background batch `-18 LUFS` scanner with peak-safe **Off / Track / Album** gain + SoC Audio Offload.
-* ⏱️ **Playback Controls:** Tempo (`0.5x–2.0x`), pitch (`0.75x–1.25x`), stereo balance, double-tap seek & fade-out **Sleep Timer**.
+* 🚀 **Unified Jetpack Media3 + FFmpeg Engine:** Plays lossless and lossy audio (`FLAC, ALAC, WAV, AIFF, Opus, OGG, MP3, M4A`) natively with **0 ms gapless** preloading so live albums and mixes never break flow.
+* 🎚️ **64-Bit Double-Precision DSP:** Processes EQ and effects internally in 64-bit `Double` precision—and engages true zero-copy bit-transparent bypass (`AudioFormat.NOT_SET`) whenever DSP is off.
+* 📈 **10-Band ISO EQ & 20-Band Parametric AutoEQ:** Comes with tuned presets (*Hi-Fi Master, Harman IE, IEM Neutral, Studio DF, Vocal Clear* & more) plus full `.txt` **AutoEQ** import (`GraphicEQ` and arbitrary-frequency `PK`/`LSC`/`HSC` PEQ bands).
+* 🎧 **Per-Device Auto-Switching Profiles:** Save separate EQ, preamp, and crossfade settings for each USB DAC, IEM, Bluetooth pair, or Phone Speaker—Nami switches profiles automatically the moment you connect.
+* 🌀 **BS2B Crossfeed & `.wav` FIR Convolver:** Built-in 64-bit headphone crossfeed reduces IEM fatigue, while the partitioned FFT convolver loads stereo/mono `.wav` impulse responses (up to 8,192 taps) with adjustable Wet/Dry mix.
+* 🔀 **True Dual-Deck Crossfade:** Uses a secondary Media3 deck with equal-power `cos`/`sin` gain curves (0–8 s) so outgoing and incoming tracks genuinely overlap smoothly without abrupt drops.
+* 📊 **Native LUFS / ReplayGain & Offload:** Single-track and background batch `-18 LUFS` scanner computes peak-safe **Track** and **Album** ReplayGain inside the 64-bit DSP, plus optional SoC Hardware Audio Offload to save battery.
+* ⏱️ **Fine Playback Controls:** Adjust tempo (`0.5x–2.0x`), pitch (`0.75x–1.25x`), stereo L/R balance, double-tap seek duration, and a gentle fade-out **Sleep Timer** (minutes or *End of current track*).
 
 </details>
 
@@ -99,10 +100,10 @@ Everything you expect from a flagship music player, plus the audiophile extras b
 <details>
 <summary><strong>🔌 USB DAC & Audio Verification</strong></summary>
 
-* 🎯 **Android 14+ Bit-Perfect USB DAC:** Negotiates `MIXER_BEHAVIOR_BIT_PERFECT` at exact track sample rate/depth (even across gapless rate changes).
-* 🔧 **UAC1 / UAC2 Hardware Control:** Live USB descriptor inspector (`VID:PID`, discrete hardware rates, bit depth) + direct **DAC hardware volume**.
-* 🛑 **Instant Unplug Pause:** Immediately pauses playback on USB DAC, 3.5 mm, or Bluetooth disconnect — even with the screen off.
-* 🔬 **Audio Path & 4096-pt FFT Verifier:** Live signal-chain inspector + native Hann-windowed FFT spectrogram to spot real Hi-Res vs. lossy transcodes.
+* 🎯 **Android 14+ Bit-Perfect USB DAC Output:** Negotiates Android's `MIXER_BEHAVIOR_BIT_PERFECT` audio path at each song's exact sample rate and bit depth—even re-negotiating mid-album on gapless rate shifts—and locks output directly to your USB DAC.
+* 🔧 **UAC1 / UAC2 Hardware Inspector & Volume:** Reads live USB Audio Class descriptors (`VID:PID`, UAC version, max bit depth, discrete hardware sample rates) and provides direct **hardware DAC volume control** when exposed by your DAC.
+* 🛑 **Instant Hardware Unplug Protection:** Immediately pauses playback the millisecond a USB DAC, 3.5 mm cable, or Bluetooth device disconnects—even while locked or running in the background.
+* 🔬 **Live Audio Path & 4096-pt FFT Spectral Verifier:** Inspect your exact active signal chain (source format, decoder, DSP status, output rate & bit-perfect verdict) and run a native 4096-point Hann FFT scan to verify genuine Hi-Res FLACs vs. upsampled lossy files.
 
 </details>
 
@@ -110,8 +111,8 @@ Everything you expect from a flagship music player, plus the audiophile extras b
 <details>
 <summary><strong>🎤 Synced & Karaoke Lyrics</strong></summary>
 
-* 🌟 **Dual Lyrics Engine:** Switch between **Enhanced Word-Timed Karaoke** (`<mm:ss.xx>` progressive word glow) and **Smooth Synced Lyrics** (sharp active line + softly blurred inactive lines).
-* 🎯 **Smart Controls:** Instant auto-scroll on open, tap-to-seek, double-tap cover art to toggle, live ±0.5 s sync shift, sidecar `.lrc` support & built-in LRC editor.
+* 🌟 **Dual Lyrics Engine (Karaoke + Smooth):** Automatically lights up **Enhanced Word-Timed Karaoke** (`<mm:ss.xx>` progressive word glow + live Mini-Spectrum) when available, or lets you toggle **Smooth Synced Lyrics** with a razor-sharp active line and softly blurred inactive lines.
+* 🎯 **Effortless Sync & Editing:** Jumps directly to the playing line on open, supports tap-to-seek, double-tap cover art to toggle lyrics, live ±0.5 s timestamp shifting, embedded & sidecar `.lrc` files, and a built-in LRC editor.
 
 </details>
 
@@ -119,8 +120,8 @@ Everything you expect from a flagship music player, plus the audiophile extras b
 <details>
 <summary><strong>📡 Streaming & Online</strong></summary>
 
-* ▶️ **YouTube Music & Video Hub:** Account-free HLS/DASH Media3 playback, docked mini-player & draggable PiP, SponsorBlock auto-skip, chapters, Return YouTube Dislike, offline audio cache & downloads.
-* 🧩 **Mornye Extensions & ListenBrainz:** Modular catalog extensions + automatic ListenBrainz scrobbling with offline retry queue.
+* ▶️ **Unified YouTube Music & Video Hub:** Account-free HLS/DASH Media3 playback with a docked mini-player and draggable floating PiP, SponsorBlock auto-skip, video chapters, Return YouTube Dislike, offline chunk caching, and audio/video downloads.
+* 🧩 **Mornye Extensions & ListenBrainz Scrobbling:** Supports modular catalog extensions plus automatic ListenBrainz "Playing Now" and play scrobbling with an offline retry queue.
 
 </details>
 
@@ -128,11 +129,11 @@ Everything you expect from a flagship music player, plus the audiophile extras b
 <details>
 <summary><strong>📱 System Integration & Widgets</strong></summary>
 
-* 🔔 **Android 13–16 Media Card:** Full album art, wavy seekbar, transport controls, bidirectional **Heart (Like)** & **Cross (Stop)** buttons.
-* 🚗 **Native `MediaLibraryService`:** Browse Favorites, Hi-Res 24-Bit, Recently Added, Albums & Artists on **Android Auto, WearOS & Bluetooth**.
-* 🧱 **Two Native AMOLED Widgets:**
-  * **4×1 Bar Widget:** Rounded art, live ticking song timer, progress bar & crisp Play/Skip pills.
-  * **2×2 Square Widget:** 1-tap flip between full-bleed rounded album cover (with edge-tap skip & paused scrim) and matte Track Details card.
+* 🔔 **Android 13–16 Media Notification Card:** Displays full album cover art, live wavy seekbar, transport buttons, plus bidirectional **Heart (Like/Unlike)** and **Cross (Stop & Dismiss)** controls.
+* 🚗 **Native `MediaLibraryService`:** Exposes your Favorites, Hi-Res 24-Bit, Recently Added, Albums, and Artists tree directly to **Android Auto, WearOS, SystemUI, and Bluetooth browsers**.
+* 🧱 **Two Native AMOLED Home Screen Widgets:**
+  * **4×1 Bar Widget:** Translucent matte pill with rounded cover art, live ticking song timer (`Chronometer`) + duration, bottom progress bar, frosted skip buttons, and a crisp Play/Pause circle.
+  * **2×2 Square Widget:** Minimalist rounded square with 1-tap toggle between **Full-Bleed Album Cover** (edge-tap Prev/Play/Next, soft paused scrim & live timer) and a dark **Track Details Card**.
 
 </details>
 
@@ -140,10 +141,10 @@ Everything you expect from a flagship music player, plus the audiophile extras b
 <details>
 <summary><strong>🧠 Smart Radio, Stats & Backup</strong></summary>
 
-* 📻 **3-Mode Offline Smart Radio (on Home):** *For You* (play history + recency + skip learning), *Deep Cuts* (30+ days unplayed) & *Hi-Res Radio*.
-* 📈 **Listening Stats & Charts:** Donut charts, 7-day bar graph, 28-day heatmap, listening streaks, format split & release-era breakdown.
-* 🎒 **Portable `.nami-backup` & `.m3u8`:** 1-tap backup/restore of playlists, favorites, AutoEQ/device profiles & settings, plus `.m3u8` playlist export and sanitized Debug Bundle export.
-* 🔄 **Built-In Updater:** Checks this official repo for new signed ARM64 APK releases.
+* 📻 **3-Mode Offline Smart Radio (Right on Home):** Launch *For You* (balances play history, 14-day recency, favorites & skip-learning), *Deep Cuts* (loved tracks unplayed for 30+ days), or *Hi-Res Radio* (24-bit / >48 kHz studio masters) in one tap.
+* 📈 **Listening Statistics & Charts:** Explore interactive donut charts, a 7-day listening bar graph, 28-day activity heatmap, listening streaks, format share (`24-Bit FLAC / 16-Bit / ALAC / Lossy`), and release-era breakdowns.
+* 🎒 **Portable `.nami-backup`, `.m3u8` & Debug Bundle:** Back up and restore playlists, favorites, AutoEQ/device profiles, artist aliases, and settings in one `.nami-backup` file, export `.m3u8` playlists, or save a sanitized diagnostics bundle to `/Download`.
+* 🔄 **Built-In Official Updater:** Checks `Piyush1625/Nami-Music-Releases` directly for new signed ARM64 APK releases.
 
 </details>
 
