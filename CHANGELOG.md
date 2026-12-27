@@ -1,5 +1,157 @@
 # Changelog
 
+## v9.7.5 Stable — Direct USB Async UAC2 & Native DSD, Studio 7-Filter PEQ + 5,000+ AutoEQ, Cast/DLNA, SMBv2/v3, Last.fm, SQLite v8, Light Theme & 120Hz Motion Polish
+
+### Native C++ USB Audio, DSP & DSD Engine
+- **Async UAC2/UAC1 IN Feedback Clock Tracking (`libnami_usb_audio.so`):** Parses companion IN feedback endpoints and dynamically tracks DAC master clock rates (16.16 / 10.14 fixed-point with ±1.5% sanity clamp) for ultra-low-jitter isochronous USB streaming.
+- **16-Tap Kaiser-Windowed Sinc Resampler & Studio TPDF Dither:** High-precision double-precision Kaiser sinc resampling (`β = 7.0`) when a track's sample rate isn't natively supported by a DAC, paired with selectable **Off / TPDF / High-Pass TPDF** dither on bit-depth truncation (keeping bit-exact zero-copy untouched when bypassed).
+- **DSP-Through-Direct-USB:** Runs Nami's 64-bit DSP + Mono processor inline before `nativeWritePcm` so EQ, AutoEQ, BS2B, and Convolver work directly over exclusive USB DAC output without falling back to Android AudioFlinger.
+- **Native DSD `RAW_DATA` + DoP v1.1:** Streams bit-exact Native DSD (`ENC_DSD_NATIVE_32`) to UAC2 `RAW_DATA`-capable DACs with LSB→MSB bit-reversal LUT for `.dsf`, falling back smoothly to DoP v1.1 → 88.2 kHz PCM.
+- **32-Biquad 7-Filter Studio DSP & Independent L/R Channel EQ:** Expanded `NamiDspAudioProcessor` to 32 biquads with `PK`, `LSC`, `HSC`, `HPF`, `LPF`, `NOTCH`, `BPF`, and `APF` filters plus per-channel `BOTH` / `L` / `R` routing.
+- **Real Bluetooth A2DP Codec Inspector:** Reads live LDAC bitrate (`990`/`660`/`330`/ABR), aptX/HD/Adaptive/Lossless, LHDC, AAC, SBC, and LC3 directly from Android BluetoothA2DP.
+
+### Flagship Features & Network Hi-Fi
+- **Interactive Studio Parametric EQ & Live 5,000+ AutoEQ Database:** Touch-draggable logarithmic frequency canvas with live curve rendering and on-demand search/caching of `jaakkopasanen/AutoEq`'s 5,000+ measured IEM/headphone profiles.
+- **UPnP/DLNA Cast & MediaRouter (`NamiDlnaCastManager`):** Pure-Kotlin zero-dependency SSDP renderer discovery, embedded HTTP/1.1 `206 Partial Content` range server, and SOAP `AVTransport` / `RenderingControl`.
+- **Native SMBv2/v3 Network Shares & Full Library SQLite Sync:** Pure-Kotlin SMBv2/v3 client (Guest + NTLMv2 auth + loopback HTTP range proxy) and unified Subsonic/Navidrome, Jellyfin, WebDAV, and SMB sync into SQLite v8 with offline pinning and bidirectional favorites.
+- **MusicBrainz + Cover Art Archive Auto-Tagger & Full-Format Tag Writer:** One-tap MusicBrainz lookup in the Tag Editor, plus native tag writing for **FLAC, MP3, M4A/ALAC/MP4, OGG Vorbis, Opus, WAV, and AIFF** along with embedded **ReplayGain** tag writing & reading.
+- **Native Last.fm Scrobbling:** Full `auth.getMobileSession`, `track.updateNowPlaying`, `track.scrobble`, offline retry queue, and encrypted `NamiSecureVault` credential storage alongside ListenBrainz.
+- **Car Mode Driving HUD, Light/Material You Theme & 5-Language i18n:** Oversized high-contrast Car Mode screen, adaptive Pitch-Black / Deep Obsidian / Light Material You themes, and live localization (`en`, `hi`, `ja`, `es`, `de`).
+- **Android OS Integration & Power Utilities:** `"Open With Nami"` (`ACTION_VIEW`), 4 Launcher Shortcuts (`Shuffle All`, `Resume Last`, `Search`, `Liked Songs`), `FileProvider` audio sharing, Android SAF `.nami-backup` export/import, Android Auto Playlists/Smart Playlists/Folders tree, upgraded Sleep Timer (custom minutes, `+5m`/`+10m`, Stop After N Tracks, Stop at End of Album, Shake-to-Extend), Queue Power Actions (`Shuffle Up Next`, `Deduplicate`, `Save Queue as Playlist`), per-track SQLite lyrics sync offset, and 4 new Track sorts (`Play Count`, `5-Star Rating`, `Tempo BPM`, `File Size`).
+
+### Unified Architecture & 120Hz Motion Polish
+- **SQLite Schema v8 Migration:** Migrated Pack A ratings, notes, timestamp bookmarks, chronological listening history, per-track lyrics offsets, and remote tracks into SQLite v8 with automatic one-time SharedPreferences migration.
+- **Zero-`setState` 120Hz Motion & Unified Registries:** Converted lyrics scrolling, mini-player drag, and swipeable track rows to `ValueListenableBuilder`, wired `NamiMorphOriginTracker` into `NamiUnifiedPageRoute`, gated all animated shaders/visualizers on `NamiUxPrefs.animationsEnabled`, unified 144 haptic sites behind `NamiHaptics`, and consolidated audio format & CUE parsing into single canonical registries.
+
+---
+
+## v9.0 – v9.7.43 Stable — YouTube Pro Suite, Morph Engine, 0ms PCM Waveform & Navigation Polish
+
+- **YouTube Pro & Discover Overhaul:** 50+ upgrades including SponsorBlock, Return YouTube Dislike, Video Chapters, WebVTT/SRT captions, offline taste engine, background audio & custom YouTube playlists.
+- **0ms Real Decoded-PCM Waveform Seekbar:** Native PCM peak extraction cached in SQLite with instant RAM hydration and background neighbor pre-warming.
+- **Unified Mini-Player ↔ Now Playing Morph & Card-Slide Gestures:** Single shared album artwork morph, hardware-accelerated card-sliding next/previous transitions, customizable Tracks floating action button, and clean Audio Path telemetry sheet.
+
+## v8.0 – v8.9 Stable — Packs A, B & C, Isolate Library Scanner & Keystore Vault
+
+- **Pack A (Library Power):** Physical Folder Browser + Blacklist, Duplicate Track Finder & Cleaner, Searchable Listening History Timeline, 5-Star Ratings, Track Notes & Timestamp Bookmarks.
+- **Pack B (Lyrics & Visuals):** Interactive Tap-to-Sync Lyrics Editor, Offline Lyrics Romanizer (Hindi/Japanese/Korean), 8D Spatializer, Algorithmic Freeverb, Live FFT Visualizer & Pitch-Black GPU Shader Wallpapers.
+- **Pack C (Network Hi-Fi & Multi-Profile):** Subsonic/Navidrome, Jellyfin, WebDAV, Local Video Library, and Multi-Account YouTube Profiles.
+- **Architecture Hardening:** Background Isolate library scanner (`NamiIsolateScanner`), encrypted `NamiSecureVault`, and Unicode-safe SQLite FTS5 query sanitization.
+
+## v6.0 – v7.5 Stable — Modular Controllers, USB DAC Safety Clamp & Material 3 Expressive
+
+- **Modular Reactive Controllers (`NamiControllers`):** Decoupled Playback, Library, Settings, DAC, and Shell controllers with VID:PID per-DAC hardware profiles and Safe USB Start Volume Clamping.
+- **Build Flavors & Unified Icon System:** Added `full` / `playstore` compile-time flavor gating, unified custom iconography, and standardized header geometry across all tabs.
+
+---
+
+## v5.4.1 Stable — Full-Width Mini-Player, Tracks Gestures, Collapsible Header & Audio Path Fix
+
+- **Full-Width Docked Mini-Player:** Switched the mini-player from a floating pill to a clean full-width docked bar flush above the navigation bar with an edge-to-edge progress indicator.
+- **Tracks-Only Tab Swipe Lock & Row Swipe Fix:** Disabled horizontal tab swiping exclusively on the Tracks tab so swiping left/right on track rows reliably triggers **Play Next** and **Track Info** instead of switching tabs.
+- **Collapsible Tracks Header Bar:** Smoothly collapses the Play/Shuffle controls and filter chips while scrolling down in Tracks, and expands them on upward scroll.
+- **Floating Tracks Search Button:** Added a 1-thumb AMOLED glass Search button just above the mini-player in the Tracks section.
+- **Audio Path Bit-Depth & PCM Bitrate Fix:** Synchronized the Audio Path header pill, verdict banner bit-depth, and uncompressed PCM bitrate calculation with the true active output format (`outBits`).
+
+## v5.4.0 Stable — Modern Nami UI, Equalizer Bars Removal, Audit Fixes & Settings Overhaul
+
+### Visual Redesign & Bars Removal
+- **Zero Equalizer Bars Clutter:** Removed `AnimatedPlayingBars` and the dark cover scrim from active track tiles, plus removed `NamiMiniEqBars` from both the floating Mini-Player and secondary tracks bar so album artwork stays completely unobstructed.
+- **Modern Nami-Native Track Rows (`lib/screens/tabs/tracks_tab.dart`):** Replaced boxy bordered per-row cards and the vertical accent bar with seamless AMOLED list rows, a subtle liquid-glass accent surface for the currently playing track, glowing artwork rim, and cleaner micro-glass codec/kHz pills.
+- **Liquid-Glass Floating Mini-Player (`lib/core/nami_shell_ui_ext.dart`):** Upgraded the mini-player to a `22px`-rounded floating liquid-glass capsule with subtle top-to-bottom tint gradient, accent-tinted squircle play/pause button, and a slim inset rounded progress bar.
+
+### Codebase Audit & Bug Fixes
+- **Media3 Progress Stream Fix:** Wired `_buildReactiveMiniPlayer()` progress bar directly to `NamiMedia3AudioBridge.instance.positionStreamFor(_audioPlayer)` so local Media3 playback progress never lags or stalls.
+- **Structured Diagnostic Logging:** Replaced 27 silent `catch (_) {}` blocks in `lib/core/nami_playback_dac_ext.dart` with `NamiLogger.warn(...)`.
+- **Repo Hygiene:** Removed stale `audit_report.txt` from repository root.
+
+### Settings Overhaul
+- **Removed Clutter & Duplicates:** Removed the duplicate *Sync AMOLED Home Screen Widget* tile, *Auto-Fetch Online Metadata*, *Tasker / MacroDroid Broadcasts*, *Enable Search Cleanup*, and *In-Memory Image Cache Limit*.
+- **Added Useful Controls:** Added **Keep Screen On in Now Playing** (native Android `FLAG_KEEP_SCREEN_ON`) and **Show Album & Release Year in Track Rows** under *Theme & Appearance*.
+
+## v4.9.0 Stable — All-Phases UI/UX Polish, Seamless Settings & 120Hz Impeller Overhaul
+
+### Phase 1: Unified AMOLED Design System & Shell Cleanup
+- **Unified Design Tokens (`lib/core/nami_design_tokens.dart`):** Standardized pitch-black `#000000` canvas, `#0E0E14` elevated cards, `7%` hairline borders, 3 corner radii (`12/18/26 dp`), `48 dp` minimum touch targets, and accessible `≥4.5:1` text contrast.
+- **Settings Studio Cleanup:** Removed the faint background wave watermark and duplicate bottom-right floating `Search` button (keeping the top-bar Search icon), cleaned up internal copy (*"India-First portraits"* → *"Local metadata & artist artwork"*), and updated Settings subtitles to include all v4.7–v4.9 controls.
+- **Full-Screen Settings Route:** Opening Settings now pushes onto the root navigator (`useRootNavigator: true`) so the bottom navigation bar and Mini-Player never crowd Settings rows.
+
+### Phase 2: Seamless Settings Sync, Unified Track Rows & Live Resume Pills
+- **Atomic Native Sync (`NamiSettingsController`):** Upgraded `NamiSettingsController` with `syncAudioPolishToNative()` + error logging so toggling Micro-Fade or Skip Silence pushes to Media3 immediately with zero silent failures.
+- **Live-Updating Resume Pills:** Wrapped Album, Artist, and Playlist **Resume** pills in `ValueListenableBuilder(NamiV47Prefs.instance.bookmarksVersion)` so resume timestamps refresh immediately without leaving the screen.
+- **Unified Track Row Component (`lib/core/nami_track_actions.dart`):** Added `NamiUnifiedTrackRow` with consistent 48 dp touch targets, `Semantics` labels, Heart toggle, Three-Dots menu, and Swipe-Left-to-Play-Next.
+
+### Phase 3: Expressive Audio Path Verdict Banner
+- **1-Line Signal-Chain Verdict (`lib/widgets/nami_audio_path_verdict_banner.dart`):** Added color-coded top verdict banner (*Green = Hardware Bit-Perfect Active*, *Blue = 64-Bit Studio DSP Active*, *Amber = Android Audio Mixer Active*) inside the Audio Path sheet.
+
+### Phase 4: 120Hz Impeller Performance & Accessibility
+- **Downsampled Artwork (`lib/widgets/nami_perf_cover.dart`):** Added `NamiPerfCover` (`RepaintBoundary` + 2× `cacheWidth`/`cacheHeight` downsampling) so 4K embedded FLAC covers never stall 120Hz scrolling.
+- **Automated Pre-Push Verification & Tests:** Bumped `NamiBuildInfo` + `pubspec.yaml` to `4.9.0+131`, expanded unit tests, and verified cleanly with `scripts/nami_prepush_check.py`.
+
+## v4.8.5 Stable — Architecture & Reliability Overhaul
+
+### 1. Decoupled Controller Layer (Breaking Up Monolithic `main.dart`)
+- Added modular `ChangeNotifier` controllers under `lib/core/controllers/`: `NamiPlaybackController`, `NamiLibraryController`, and `NamiSettingsController` with a unified `NamiControllers.init()` bootstrapper for granular UI updates.
+
+### 2. Single-Source-of-Truth SQLite Persistence (Ending Split-Brain Drift)
+- Added `lib/services/nami_unified_persistence.dart` (`NamiUnifiedPersistence`) storing authoritative favorites, play counts, and per-list resume bookmarks in WAL-mode SQLite while automatically keeping the `tracks` table synchronized via runtime `PRAGMA table_info(tracks)` introspection and migrating legacy `SharedPreferences` bookmarks cleanly.
+
+### 3. Structured Diagnostic Logging (Eliminating Silent `catch (_) {}`)
+- Added `lib/services/nami_logger.dart` (`NamiLogger` 250-entry ring buffer), replaced silent `catch (_) {}` blocks across services with structured `NamiLogger.warn(...)` calls, and wired `NamiLogger.exportText()` directly into exported Debug Bundles.
+
+### 4. Single Version Source (`NamiBuildInfo`) & Legacy `libmpv` Cleanup
+- Centralized all version labels, build numbers, public repo URLs, and User-Agent strings inside `lib/core/nami_build_info.dart` (`NamiBuildInfo`), replacing scattered hardcoded version strings and renaming legacy `libmpv` telemetry symbols to clean Media3 audio names.
+
+### 5. Local Pre-Push Verification & Git Hook (Ending Blind Patching)
+- Added `scripts/nami_prepush_check.py`, `.githooks/pre-push`, and `scripts/install_git_hooks.sh` to validate Dart/Kotlin syntax balance, `part of` imports, Kotlin function types, MethodChannel parity, and version consistency in under 1 second in Termux before pushing to CI.
+
+## v4.8.0 Stable — Lyrics Pro (TTML/SRT/ASS/Duets/Translations), Harmonic BPM/Key Mix Mode, Mono Downmix, Semitone Pitch & Tasker Automation
+
+### 1. Lyrics Pro Engine (`NamiLyricsProParser` + Upgraded Karaoke View)
+- **Multi-Format Synced Lyrics:** Added pure-Dart support for Apple Music **`.ttml`** (word-level spans, `v1`/`v2` duet roles, background vocals), **`.srt`**, **`.ass`/`.ssa`**, Enhanced `<mm:ss.xx>` LRC, and **dual-language translation grouping** (consecutive same-timestamp lines render cleanly as primary lyric + translation subtitle), plus automatic sidecar discovery (`.ttml`, `.lrc`, `.srt`, `.ass`).
+- **Duet & Background Styling:** Renders `v1` left-aligned, `v2` right-aligned, and background vocals in soft italics inside Now Playing.
+
+### 2. BPM / Musical Key Tagging & Harmonic Mix Mode (`NamiHarmonicEngine`)
+- **ID3v2 & FLAC BPM/Key Extraction:** Reads `TBPM` / `TKEY` (MP3) and `BPM` / `TEMPO` / `INITIALKEY` / `KEY` (FLAC Vorbis) directly into `AudioTrack`.
+- **Camelot Wheel Harmonic Ordering:** Optional **Harmonic Mix Mode** arranges queued albums, artists, and playlists along compatible Camelot keys (`1A–12B`) and matching tempos (including half/double-time BPM).
+
+### 3. DSP Studio Pro: 64-Bit Mono Downmix & ±12 Semitone Pitch Selector
+- **Zero-Copy Bypass Mono Downmix (`NamiMonoAudioProcessor.kt`):** Clean 64-bit `Double` `(L + R) * 0.5` downmix for single-earbud listening or mono mix checks, completely bypassed (`AudioFormat.NOT_SET`) when disabled.
+- **±12 Semitone Pitch Stepper:** Exact 12-TET equal-temperament semitone controls (`-12 st` to `+12 st`) wired directly to Media3 `PlaybackParameters`.
+
+### 4. Tasker / MacroDroid Automation Bridge (`NamiAutomationBridge.kt`)
+- **Opt-In Broadcasts & Control Intents:** Broadcasts `com.piyush.nami.TRACK_CHANGED` and `PLAYSTATE_CHANGED` when enabled in Settings, and accepts external `ACTION_TOGGLE` / `ACTION_PLAY` / `ACTION_PAUSE` / `ACTION_NEXT` / `ACTION_PREV` intents for hands-free automation.
+
+## v4.7.0 Stable — Audiophile Polish & Daily-Driver Pack
+
+### 1. Click-Free 120 ms Play/Pause Micro-Fade & Native Skip Silence
+- **120 ms Play/Pause Micro-Fade (`NamiLocalAudioEngine.kt`):** Smooth cosine volume fade-in/fade-out on Play and Pause prevents abrupt clicks or pops on sensitive IEMs and USB DACs (while keeping unplug-pause instant at 0 ms).
+- **Native Media3 Skip Silence:** Added a 1-tap **Skip Silence** toggle backed by Media3's native `ExoPlayer.skipSilenceEnabled` processor to trim dead air automatically.
+
+### 2. Resume Where Left Off (Per List) & Auto-Resume on Connect
+- **Per-Album, Per-Artist & Per-Playlist Resume Pills:** Nami now remembers your last played track and timestamp independently for every Album, Artist, and Playlist, showing a 1-tap **Resume** pill on each detail page.
+- **Auto-Resume on USB DAC / Bluetooth Connect:** Optional toggle that resumes playback cleanly when your USB DAC, headphones, or Bluetooth audio device reconnects after an unplug-pause.
+
+### 3. Queue & Repeat Power Upgrades
+- **Shuffle All When Queue Ends:** Automatically reshuffles your library and keeps playback going when the current queue finishes.
+- **Ask Before Replacing Queue:** Optional safety dialog (*Cancel / Add to End / Replace*) when starting a new album, artist, or playlist while tracks are queued.
+- **Deduplicated Play Next (`_queueTrackNext`):** Moves already-queued tracks cleanly to the top instead of creating duplicates.
+
+### 4. Smarter Search Ranking & 120Hz Mini-Player GPU Isolation
+- **Typo-Tolerant, Bracket-Stripping & Play-Count Boosted Search (`NamiV47SearchRanker`):** Combines SQLite FTS5 BM25 hits with `(Remastered)`/`(feat.)` bracket stripping, 1–2 edit typo tolerance, and logarithmic `playCount` popularity boosting in Unified Search.
+- **120Hz Mini-Player `RepaintBoundary`:** Isolates high-refresh Mini-Player progress repaints from the scrolling track list behind it for cooler, smoother 120Hz browsing.
+
+## v4.6.3 Stable — Search Album Navigation, Search Row Heart/Menu/Swipe-Next & USB DAC Audio Focus Cleanup
+
+### Unified Search Fixes (`NamiV39UnifiedSearchSheet`)
+- **Open Album on Tap:** Tapping any album in Search now opens the full **Album Detail** screen (`_showAlbumDetailScreen`) instead of immediately starting playback.
+- **Heart, Three-Dots & Duration on Search Track Rows:** Upgraded Search track rows with compact duration (`mm:ss`), instant 1-tap **Heart** favorite toggle, and **Three-Dots (`⋮`)** track options menu.
+- **Swipe Left to Play Next:** Added smooth `Dismissible` swipe-left gesture on Search track rows to queue any track immediately as **Play Next** with gapless preloading and toast confirmation.
+
+### USB DAC Audio Focus & Permission Cleanup (`NamiLocalAudioEngine`)
+- **Wired `NamiAudioFocusManager` (package `com.piyush.nami`):** Replaced the unused `v4.6.2` stub with live AudioFocus handling inside `NamiLocalAudioEngine.kt` — cleanly pausing/resuming for phone calls and alarms while preventing distracting volume dips from short notification chimes when USB DAC Exclusive mode is enabled.
+- **Removed Automatic Startup USB Permission Popup:** Stopped auto-calling `UsbManager.requestPermission()` at startup so Android no longer pops up the raw USB device warning on every launch (Android 14+ Media3 Bit-Perfect DAC output works automatically; UAC2 hardware permission is still requested on demand from Audio Path / DAC settings).
+
 ## v4.6.1 Stable — Proprietary License (All Rights Reserved), APK Obfuscation & Public Releases-Only Distribution
 
 ### Copyright, IP Protection & Private Source Architecture
