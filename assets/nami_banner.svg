@@ -61,7 +61,7 @@
   <!-- Brand title + tagline -->
   <text x="272" y="156" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="68" font-weight="900" letter-spacing="1.2">Nami Music</text>
   <rect x="692" y="114" width="96" height="32" rx="16" fill="#00E5FF" fill-opacity="0.14" stroke="#00E5FF" stroke-opacity="0.55"/>
-  <text x="740" y="135" fill="#7DF9FF" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="15" font-weight="800" text-anchor="middle">v9.8.0</text>
+  <text x="740" y="135" fill="#7DF9FF" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="15" font-weight="800" text-anchor="middle">v9.7.69</text>
 
   <text x="274" y="200" fill="#B6B8CC" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="21" font-weight="500">Flagship 120Hz AMOLED Audiophile Player for Android</text>
 

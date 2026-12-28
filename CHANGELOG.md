@@ -1,6 +1,6 @@
 # Changelog
 
-## v9.8.0 Stable — Phase 1–3 Unified Overhaul: Zero-MediaKit Engine, Android 17 Guards, 64-Band PCM FFT, LUFS/DR14, Mastering Tube/M-S, Target Sim, Bottom-Docked Multi-Queue, Chromecast & Story PNG Cards
+## v9.7.69 Stable — Phase 1–3 Unified Overhaul: Zero-MediaKit Engine, Android 17 Guards, 64-Band PCM FFT, LUFS/DR14, Mastering Tube/M-S, Target Sim, Bottom-Docked Multi-Queue, Chromecast & Story PNG Cards
 
 ### Phase 1 — Foundation, Stability & Modular Architecture
 - **Zero Legacy `media_kit` Footprint:** Retired all legacy `MediaKit` / `NamiNativePlatformShim` / `libmpv` shims and ProGuard keep rules in favor of `NamiUnifiedEngine` + native Media3 & C++ `libnami_usb_audio.so`.

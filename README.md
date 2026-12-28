@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/nami_banner.svg" alt="Nami Music v9.8.0 — Flagship 120Hz AMOLED Audiophile Player" width="100%"/>
+<img src="assets/nami_banner.svg" alt="Nami Music v9.7.69 — Flagship 120Hz AMOLED Audiophile Player" width="100%"/>
 
 <br/>
 
@@ -17,8 +17,8 @@
 
 <br/>
 
-[![⬇️ Download v9.8.0](https://img.shields.io/badge/⬇️%20Download-v9.8.0%20ARM64%20APK-00B8D4?style=flat-square)](https://github.com/Piyush1625/Nami-Music-Releases/releases/latest)
-[![📋 Changelog](https://img.shields.io/badge/📋%20Changelog-v9.8.0-1E1E2E?style=flat-square)](CHANGELOG.md)
+[![⬇️ Download v9.7.69](https://img.shields.io/badge/⬇️%20Download-v9.7.69%20ARM64%20APK-00B8D4?style=flat-square)](https://github.com/Piyush1625/Nami-Music-Releases/releases/latest)
+[![📋 Changelog](https://img.shields.io/badge/📋%20Changelog-v9.7.69-1E1E2E?style=flat-square)](CHANGELOG.md)
 [![🐛 Bug Report](https://img.shields.io/badge/🐛%20Report%20Bug-Issues-1E1E2E?style=flat-square)](https://github.com/Piyush1625/Nami-Music-Releases/issues/new?template=bug_report.md)
 [![💡 Feature Request](https://img.shields.io/badge/💡%20Feature%20Request-Issues-1E1E2E?style=flat-square)](https://github.com/Piyush1625/Nami-Music-Releases/issues/new?template=feature_request.md)
 
@@ -28,7 +28,7 @@
 
 ---
 
-## ✨ What's New in `v9.8.0 Stable`
+## ✨ What's New in `v9.7.69 Stable`
 
 > - **Real 64-Band PCM FFT, Live LUFS / TT-DR14 Meter & Mastering Tube/M-S Stage:** Lock-free 512-point Hann-windowed radix-2 FFT visualizer tap, real-time EBU R128 Momentary/Short-Term LUFS + True Peak dBTP + TT-DR14 Dynamic Range metering, Mid/Side Stereo Width (`0–160%`), 2nd-order Analog Tube Warmth, `L↔R` Swap, `180°` Phase Invert, 6-curve **Headphone Target Simulator**, and Per-Track/Album/Genre Auto-EQ rules.
 > - **Per-DAC Clock Policy, C++ USB Self-Healing & Smart Blend Transitions:** Configurable per-DAC clock-lock reconfiguration delay (`0–500 ms`) + allowed sample-rate whitelist (`44.1 – 384 kHz`), automatic `USBDEVFS_CLEAR_HALT` URB stall healing, USB DAC hot-plug auto-resume, tempo-aware **Nami Smart Blend** S-curve transitions, and decoded-PCM trailing-silence trimming.
@@ -172,7 +172,7 @@
 <a id="installation"></a>
 ## ⬇️ Installation & Updating
 
-1. Open [**Latest Release (`v9.8.0`)**](https://github.com/Piyush1625/Nami-Music-Releases/releases/latest) and download **`nami-arm64-v8a.apk`**.
+1. Open [**Latest Release (`v9.7.69`)**](https://github.com/Piyush1625/Nami-Music-Releases/releases/latest) and download **`nami-arm64-v8a.apk`**.
 2. Install on Android **7.0+** (`arm64-v8a`). *Connect a USB-C DAC/dongle to unlock native C++ Direct USB UAC2 & Native DSD playback.*
 3. *(Optional)* Verify your APK integrity against **`SHA256SUMS.txt`**.
 4. **Seamless Updates:** All official releases share the same signing key — install right over your existing version to preserve playlists, SQLite library, ratings, lyrics offsets, and EQ profiles.
