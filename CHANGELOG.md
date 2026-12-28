@@ -1,5 +1,27 @@
 # Changelog
 
+## v9.8.0 Stable — Phase 1–3 Unified Overhaul: Zero-MediaKit Engine, Android 17 Guards, 64-Band PCM FFT, LUFS/DR14, Mastering Tube/M-S, Target Sim, Bottom-Docked Multi-Queue, Chromecast & Story PNG Cards
+
+### Phase 1 — Foundation, Stability & Modular Architecture
+- **Zero Legacy `media_kit` Footprint:** Retired all legacy `MediaKit` / `NamiNativePlatformShim` / `libmpv` shims and ProGuard keep rules in favor of `NamiUnifiedEngine` + native Media3 & C++ `libnami_usb_audio.so`.
+- **Modular Shell Slices & Unified `NamiTrackNavigation`:** Extracted cold-boot hydration (`nami_cold_boot_cache.dart`), incoming OS intent routing (`nami_intent_router_ext.dart`), and unified Artist/Album/Library navigation (`nami_track_navigation.dart`).
+- **Android 17 LAN / Nearby Wi-Fi / Bluetooth Runtime Guards (`NamiAndroid17OsGuards`):** Dynamic runtime protection for Android 17 `ACCESS_LOCAL_NETWORK`, Android 13+ `NEARBY_WIFI_DEVICES`, and Android 12+ `BLUETOOTH_CONNECT`.
+
+### Phase 2 — Audiophile Core, Studio Metering & Smart Blend
+- **C++ Direct USB Endpoint Stall Self-Healing & Hot-Plug Auto-Resume:** Automatic `USBDEVFS_CLEAR_HALT` URB recovery on `EPIPE`/`EPROTO`/`ETIME` stalls plus optional USB DAC hot-plug auto-resume.
+- **Per-DAC Clock-Lock Reconfiguration Delay (`0–500 ms`) & Allowed Sample Rates Whitelist:** Configurable per-DAC hardware clock policy (`44.1 – 384 kHz`) paired with the 16-tap Kaiser sinc resampler.
+- **Real 64-Band Lock-Free PCM FFT Spectrum & Live EBU R128 LUFS / TT-DR14 Meter:** 512-point Hann-windowed radix-2 FFT tap inside `NamiDspAudioProcessor.kt` driving live visualizer bars, plus real-time Momentary/Short-Term LUFS, True Peak dBTP, and TT-DR14 Dynamic Range readout in Audio Path.
+- **Mastering Stereo Stage, Analog Tube Warmth, Headphone Target Simulator & Auto-EQ Rules:** Added Mid/Side Stereo Width (`0–160%`), 2nd-order even-harmonic Tube Warmth (`0–100%`), `L↔R` Channel Swap, `180°` Polarity Invert, 6-curve Headphone Target Simulator (`Harman IE 2019 v2`, `Harman OE 2018`, `JM-1 Meta`, `IEF Neutral`, `Diffuse Field`, `Warm Tilt`), and Per-Track / Per-Album / Per-Genre Auto-EQ rules.
+- **On-Device Nami Smart Blend & PCM Trailing-Silence Trimmer:** Tempo-aware equal-power S-curve transitions (preserving 0ms gapless on sequential album tracks) and decoded-PCM waveform tail trimming for dead 3–9s album outros.
+
+### Phase 3 — Everywhere Ecosystem, Bottom-Docked Multi-Queue & Flagship UX
+- **Bottom-Docked Queue Sheet & Multi-Queue Workspaces:** Moved both the **Save Playlist / Queue Power Actions bar** and the **Queue Search bar** to a thumb-friendly bottom dock, paired with independent **Multi-Queue Workspaces** (`Main`, `Commute`, `Late Night`, `Hi-Fi`, custom).
+- **Android Auto Official Registration, Chromecast mDNS & Multi-Mode Quick Settings Tile:** Added `automotive_app_desc.xml` + `com.google.android.gms.car.application` manifest registration, Chromecast `_googlecast._tcp` mDNS + MediaRouter casting, and configurable Quick Settings Tile modes (`Play/Pause`, `Shuffle`, `Car Mode`).
+- **Unified Server Offline Audio Cache & Scheduled Local / WebDAV Auto-Backup:** 2 GB LRU + pinned offline cache for remote Hi-Fi streams and scheduled weekly `.nami-backup` snapshots to `/Download/NamiBackups` & WebDAV.
+- **Dual-Language Synced Lyrics, Smart Batch Tag Cleaner, 3× PNG Story Cards, Artist Bio & Dual-Pane UI:** Duplicate-timestamp bilingual LRC merger + cached line translator, batch filename-to-tag parser & junk stripper, 3× PNG Story Share Cards, MusicBrainz/Wikipedia Artist Bio & Origin cards, full Light Mode / Wallpaper Monet dynamic accent contrast pass, live 5-language `NamiL10n` navigation, and Adaptive Landscape/Tablet/Foldable Dual-Pane Now Playing.
+
+---
+
 ## v9.7.5 Stable — Direct USB Async UAC2 & Native DSD, Studio 7-Filter PEQ + 5,000+ AutoEQ, Cast/DLNA, SMBv2/v3, Last.fm, SQLite v8, Light Theme & 120Hz Motion Polish
 
 ### Native C++ USB Audio, DSP & DSD Engine

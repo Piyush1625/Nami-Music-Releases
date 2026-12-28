@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/nami_banner.svg" alt="Nami Music v9.7.5 — Flagship 120Hz AMOLED Audiophile Player" width="100%"/>
+<img src="assets/nami_banner.svg" alt="Nami Music v9.8.0 — Flagship 120Hz AMOLED Audiophile Player" width="100%"/>
 
 <br/>
 
@@ -17,8 +17,8 @@
 
 <br/>
 
-[![⬇️ Download v9.7.5](https://img.shields.io/badge/⬇️%20Download-v9.7.5%20ARM64%20APK-00B8D4?style=flat-square)](https://github.com/Piyush1625/Nami-Music-Releases/releases/latest)
-[![📋 Changelog](https://img.shields.io/badge/📋%20Changelog-v9.7.5-1E1E2E?style=flat-square)](CHANGELOG.md)
+[![⬇️ Download v9.8.0](https://img.shields.io/badge/⬇️%20Download-v9.8.0%20ARM64%20APK-00B8D4?style=flat-square)](https://github.com/Piyush1625/Nami-Music-Releases/releases/latest)
+[![📋 Changelog](https://img.shields.io/badge/📋%20Changelog-v9.8.0-1E1E2E?style=flat-square)](CHANGELOG.md)
 [![🐛 Bug Report](https://img.shields.io/badge/🐛%20Report%20Bug-Issues-1E1E2E?style=flat-square)](https://github.com/Piyush1625/Nami-Music-Releases/issues/new?template=bug_report.md)
 [![💡 Feature Request](https://img.shields.io/badge/💡%20Feature%20Request-Issues-1E1E2E?style=flat-square)](https://github.com/Piyush1625/Nami-Music-Releases/issues/new?template=feature_request.md)
 
@@ -28,13 +28,12 @@
 
 ---
 
-## ✨ What's New in `v9.7.5 Stable`
+## ✨ What's New in `v9.8.0 Stable`
 
-> - **Native C++ Async UAC2 & DSD Engine (`libnami_usb_audio.so`):** Companion IN feedback endpoint clock tracking, 16-tap Kaiser-windowed sinc resampling, Studio TPDF / High-Pass TPDF dither, **DSP-Through-Direct-USB**, and **Native DSD `RAW_DATA`** + DoP v1.1 streaming.
-> - **Interactive Studio Parametric EQ & Live 5,000+ AutoEQ:** Touch-draggable logarithmic curve editor supporting all 7 RBJ filter types (`PK`, `LSC`, `HSC`, `HPF`, `LPF`, `NOTCH`, `BPF`, `APF`), **Independent L/R Channel EQ**, and live `jaakkopasanen/AutoEq` search.
-> - **UPnP/DLNA Cast & Zero-Dep SMBv2/v3 Network Hi-Fi:** Cast lossless files straight to DLNA/UPnP speakers & AVRs, browse SMBv2/v3 Windows/NAS shares (Guest & NTLMv2), and sync Subsonic/Navidrome, Jellyfin, WebDAV, and SMB libraries into SQLite v8.
-> - **MusicBrainz Auto-Tagger, Full-Format Tag Writer & Native Last.fm:** Auto-tag tracks & fetch Cover Art Archive artwork, write tags + ReplayGain across **FLAC, MP3, M4A/ALAC, OGG, Opus, WAV, and AIFF**, and scrobble natively to **Last.fm** & **ListenBrainz**.
-> - **Car Mode HUD, Light / Material You Theme & 5-Language i18n:** Oversized high-contrast Car Mode, AMOLED Pitch-Black + Deep Obsidian + Light themes, English/Hindi/Japanese/Spanish/German UI, Bluetooth A2DP Codec Inspector (LDAC/aptX Lossless/LHDC), `"Open With Nami"`, Launcher Shortcuts, and Android SAF backups.
+> - **Real 64-Band PCM FFT, Live LUFS / TT-DR14 Meter & Mastering Tube/M-S Stage:** Lock-free 512-point Hann-windowed radix-2 FFT visualizer tap, real-time EBU R128 Momentary/Short-Term LUFS + True Peak dBTP + TT-DR14 Dynamic Range metering, Mid/Side Stereo Width (`0–160%`), 2nd-order Analog Tube Warmth, `L↔R` Swap, `180°` Phase Invert, 6-curve **Headphone Target Simulator**, and Per-Track/Album/Genre Auto-EQ rules.
+> - **Per-DAC Clock Policy, C++ USB Self-Healing & Smart Blend Transitions:** Configurable per-DAC clock-lock reconfiguration delay (`0–500 ms`) + allowed sample-rate whitelist (`44.1 – 384 kHz`), automatic `USBDEVFS_CLEAR_HALT` URB stall healing, USB DAC hot-plug auto-resume, tempo-aware **Nami Smart Blend** S-curve transitions, and decoded-PCM trailing-silence trimming.
+> - **Bottom-Docked Multi-Queue Workspaces, Chromecast & Android Auto:** Moved **Save Playlist / Queue Power Actions** and **Queue Search** to a thumb-friendly bottom dock with independent **Multi-Queue Workspaces** (`Main`, `Commute`, `Late Night`, `Hi-Fi`), added Chromecast mDNS + UPnP/DLNA casting, official Android Auto head-unit registration, and a 3-mode Android Quick Settings Tile.
+> - **Dual-Language Lyrics, Smart Batch Tag Cleaner, 3× PNG Story Cards & Dual-Pane UI:** Bilingual LRC merger + cached line translator, batch filename-to-tag parser & junk stripper, 3× PNG Story Share Cards, Artist Bio & Origin cards, 2 GB offline server audio cache + scheduled local/WebDAV auto-backup, Android 17 LAN/BT runtime guards, Light / Wallpaper Monet contrast pass, live 5-language UI, and Adaptive Dual-Pane Landscape/Tablet Now Playing.
 
 ---
 
@@ -173,7 +172,7 @@
 <a id="installation"></a>
 ## ⬇️ Installation & Updating
 
-1. Open [**Latest Release (`v9.7.5`)**](https://github.com/Piyush1625/Nami-Music-Releases/releases/latest) and download **`nami-arm64-v8a.apk`**.
+1. Open [**Latest Release (`v9.8.0`)**](https://github.com/Piyush1625/Nami-Music-Releases/releases/latest) and download **`nami-arm64-v8a.apk`**.
 2. Install on Android **7.0+** (`arm64-v8a`). *Connect a USB-C DAC/dongle to unlock native C++ Direct USB UAC2 & Native DSD playback.*
 3. *(Optional)* Verify your APK integrity against **`SHA256SUMS.txt`**.
 4. **Seamless Updates:** All official releases share the same signing key — install right over your existing version to preserve playlists, SQLite library, ratings, lyrics offsets, and EQ profiles.
